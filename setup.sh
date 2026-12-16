@@ -13,6 +13,8 @@ ln -sfn $BASEDIR/.hammerspoon/window_management.lua ~/.hammerspoon/window_manage
 ln -sfn $BASEDIR/vim/vimrc ~/.vimrc
 ln -sfn $BASEDIR/vim/vimrc.plugins ~/.vimrc.plugins
 ln -sfn $BASEDIR/vim/xvimrc ~/.xvimrc
+# vimrc points swap/backup/undo here; vim does not create them itself
+mkdir -p ~/.vim/swap ~/.vim/backup ~/.vim/undo
 ln -sfn $BASEDIR/git/gitconfig ~/.gitconfig
 # ln -s $BASEDIR/tmux/tmux.config ~/.tmux.config
 

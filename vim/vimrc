@@ -46,6 +46,7 @@ set clipboard=unnamed
 set directory=~/.vim/swap/
 set backupdir=~/.vim/backup/
 set undodir=~/.vim/undo/
+
 " vim won't create these itself; a missing backupdir makes every :w fail with E510
 for s:dir in ['swap', 'backup', 'undo']
   call mkdir(expand('~/.vim/' . s:dir), 'p')

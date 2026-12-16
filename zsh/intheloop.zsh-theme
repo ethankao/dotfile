@@ -9,7 +9,7 @@ if [ -n "$SSH_CLIENT" ]; then
 fi
 
 PROMPT='
-%{$FG[244]%}[%{$reset_color%}%{$FX[bold]$FG[${host_color}]%}%n@work%$FX[no_bold]{$reset_color%}%{$FG[244]%}]%{$reset_color%} %{$fg_bold[blue]%}%10c%{$reset_color%} $(git_prompt_info) $(git_remote_status)
+%{$FG[244]%}[%{$reset_color%}%{$FX[bold]$FG[${host_color}]%}%n@personal%$FX[no_bold]{$reset_color%}%{$FG[244]%}]%{$reset_color%} %{$fg_bold[blue]%}%10c%{$reset_color%} $(git_prompt_info) $(git_remote_status)
 %{$FG[244]%}🏒 ❯%{$reset_color%} '
 
 
