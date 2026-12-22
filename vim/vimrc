@@ -1,6 +1,6 @@
 set nocompatible
 
-" cmux/Ghostty resets the keyboard protocol on focus/surface changes (e.g. when
+" Ghostty-based terminals (cmux, likely Rex) reset the keyboard protocol on focus/surface changes (e.g. when
 " opening a file), which desyncs modifyOtherKeys and broke <C-p> (FZF). vim's
 " 'keyprotocol' option doesn't retroactively clear t_TI/t_TE, so clear them
 " directly: vim never sends the modifyOtherKeys enable (CSI>4;2m) and Ctrl- keys

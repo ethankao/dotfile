@@ -1,0 +1,5 @@
+-- Rex config: key bindings, actions, modes and resume rules.
+-- Symlinked to ~/.config/rex/init.lua by setup.sh.
+-- Check with `rex config check`, apply with `rex config reload`.
+-- Appearance settings (font, theme, copy-on-select) live in the app's
+-- defaults, not here; see the `defaults write com.superlogical.rex` lines in setup.sh.

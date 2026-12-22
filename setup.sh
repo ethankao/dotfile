@@ -18,16 +18,12 @@ mkdir -p ~/.vim/swap ~/.vim/backup ~/.vim/undo
 ln -sfn $BASEDIR/git/gitconfig ~/.gitconfig
 # ln -s $BASEDIR/tmux/tmux.config ~/.tmux.config
 
-# cmux + ghostty (XDG config, and the helpers cmux.json points its actions at)
-mkdir -p ~/.config/cmux ~/.config/ghostty ~/.local/bin
-ln -sfn $BASEDIR/cmux/cmux.json ~/.config/cmux/cmux.json
-ln -sfn $BASEDIR/cmux/bin/cmux-open-file ~/.local/bin/cmux-open-file
-ln -sfn $BASEDIR/cmux/bin/cmux-radar-open ~/.local/bin/cmux-radar-open
-ln -sfn $BASEDIR/ghostty/config ~/.config/ghostty/config
-
-# Build ~/Applications/Open in cmux.app and make it the macOS default app for
-# .json, so Finder / `open foo.json` routes through cmux-open-file into vim.
-$BASEDIR/cmux/bin/install-open-in-cmux
+# Rex: init.lua for bindings/actions; app settings via defaults
+mkdir -p ~/.config/rex ~/.local/bin
+ln -sfn $BASEDIR/rex/init.lua ~/.config/rex/init.lua
+defaults write com.superlogical.rex Workspace.terminalCopyOnSelect -bool true
+# keep Rex's built-in Tailscale off (it uploads logs to log.tailscale.io when on)
+defaults write com.superlogical.rex rex.server.tailnet-enabled -bool false
 
 # personal commands on PATH (zshrc puts ~/.local/bin first)
 ln -sfn $BASEDIR/bin/wt ~/.local/bin/wt
