@@ -24,6 +24,14 @@ ln -sfn $BASEDIR/rex/init.lua ~/.config/rex/init.lua
 defaults write com.superlogical.rex Workspace.terminalCopyOnSelect -bool true
 # keep Rex's built-in Tailscale off (it uploads logs to log.tailscale.io when on)
 defaults write com.superlogical.rex rex.server.tailnet-enabled -bool false
+# InfoSec guardrail: no update checkers (update Rex by hand)
+defaults write com.superlogical.rex SUEnableAutomaticChecks -bool false
+defaults write com.superlogical.rex SUAutomaticallyUpdate -bool false
+
+# Ghostty: config + Rex-derived themes (Abyssal Trench / Merino Light)
+mkdir -p ~/.config/ghostty
+ln -sfn $BASEDIR/ghostty/config ~/.config/ghostty/config
+ln -sfn $BASEDIR/ghostty/themes ~/.config/ghostty/themes
 
 # personal commands on PATH (zshrc puts ~/.local/bin first)
 ln -sfn $BASEDIR/bin/wt ~/.local/bin/wt

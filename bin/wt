@@ -44,6 +44,12 @@ fi
 
 cmd=(claude "$@")
 
+# No Rex: run Claude right here in the worktree.
+if ! command -v rex >/dev/null; then
+  print -- "$wt_path  ($branch)"
+  cd "$wt_path" && exec $cmd
+fi
+
 # One Rex session (sidebar tab group) per worktree, named after it.
 session=$(rex ls --json 2>/dev/null |
   jq -r --arg n "$name" 'first(.. | objects | select(.label? == $n) | (.session_id // .id)) // empty') || session=""
