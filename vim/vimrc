@@ -6,6 +6,11 @@ set nocompatible
 " directly: vim never sends the modifyOtherKeys enable (CSI>4;2m) and Ctrl- keys
 " always arrive as stable legacy bytes.
 set t_TI= t_TE=
+if $TERM ==# 'xterm-ghostty'
+  set keyprotocol=
+  let &term = &term
+  set t_TI= t_TE=
+endif
 
 let g:python3_host_prog = expand('/usr/local/bin/python3')
 
